@@ -20,6 +20,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           joined_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           user_id: string
           zodiac: string
         }
+        ComputedFields: never
         Insert: {
           birth_date: string
           full_name: string
@@ -125,6 +128,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           handle: string
@@ -150,6 +154,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
