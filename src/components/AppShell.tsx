@@ -5,7 +5,7 @@ import { useStore, type User } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { useAccount } from "@/lib/account";
 import { useMusic } from "@/components/MusicPlayer";
-import { Play, Pause, Clapperboard } from "lucide-react";
+import { Play, Pause } from "lucide-react";
 import { NotificationsPanel, SearchPanel } from "@/components/NavigationPanels";
 
 export function Avatar({ user, size = 40 }: { user?: User | undefined; size?: number }) {
@@ -47,7 +47,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
           <div className="flex items-center gap-1">
             <Button variant="ghost" size="icon" title="Buscar" aria-label="Buscar" onClick={() => setSearchOpen(true)} className="rounded-full text-foreground/80"><Search /></Button>
             <Button variant="ghost" size="icon" className="rounded-full text-primary" title="Música" aria-label="Música" onClick={() => music.setOpen(true)}><Headphones /></Button>
-            <Button asChild variant="ghost" size="icon" className="rounded-full text-primary"><Link to="/grupos" title="Grupos públicos" aria-label="Grupos públicos"><Users /></Link></Button>
+            <Button asChild variant="ghost" size="icon" className="rounded-full text-primary"><Link to="/grupos" search={{ invite: "" }} title="Grupos públicos" aria-label="Grupos públicos"><Users /></Link></Button>
             <Button variant="ghost" size="icon" title="Notificaciones" aria-label="Notificaciones" onClick={() => setNotificationsOpen(true)} className="rounded-full text-foreground/80"><Bell /></Button>
             <Button variant="ghost" size="icon" title="Salir" onClick={async () => { music.stop(); await account.signOut(); navigate({ to: "/", replace: true }); }} aria-label="Salir" className="rounded-full text-muted-foreground hover:text-destructive"><LogOut /></Button>
           </div>
@@ -55,7 +55,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
       </header>
       <main className="mx-auto max-w-2xl px-3 pb-40 pt-16">
         <h1 className="sr-only">{title}</h1>
-        <div className="mb-3 flex gap-3 border-b pb-2 text-xs"><Link to="/feed" className="text-primary">Inicio</Link><Link to="/videos" className="flex items-center gap-1 text-primary"><Clapperboard size={14} /> Videos y reels</Link><Link to="/musica" className="text-primary">Música</Link></div>
+        <div className="mb-3 flex gap-3 border-b pb-2 text-xs"><Link to="/feed" className="text-primary">Inicio</Link><Link to="/musica" className="text-primary">Música</Link></div>
         {account.loading ? <p role="status" className="py-8 text-center text-muted-foreground">Cargando cuenta…</p> : children}
         {!account.loading && !me && <p className="mt-4 text-sm text-muted-foreground">{account.error || "Inicia sesión para publicar y unirte a comunidades."} <Link to="/" className="text-primary">Entrar</Link></p>}
       </main>
