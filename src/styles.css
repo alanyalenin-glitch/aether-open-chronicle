@@ -32,6 +32,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-glow: var(--glow);
+  --color-community-background: var(--community-background);
+  --color-community-foreground: var(--community-foreground);
+  --color-community-card: var(--community-card);
+  --color-community-soft: var(--community-soft);
+  --color-community-muted: var(--community-muted);
+  --color-community-border: var(--community-border);
 }
 
 :root {
@@ -57,6 +63,12 @@
   --ring: oklch(0.86 0.12 185 / 60%);
   --glow: oklch(0.72 0.14 240);
   --gradient-luna: linear-gradient(135deg, var(--primary), var(--glow));
+  --community-background: oklch(0.94 0.035 223);
+  --community-foreground: oklch(0.23 0.035 237);
+  --community-card: oklch(0.975 0.018 223);
+  --community-soft: oklch(0.88 0.05 221);
+  --community-muted: oklch(0.46 0.035 236);
+  --community-border: oklch(0.82 0.05 220);
 }
 
 @layer base {
@@ -68,6 +80,26 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+.community-stage {
+  position: relative;
+  isolation: isolate;
+  color: var(--community-foreground);
+}
+
+.community-stage::before {
+  position: fixed;
+  inset: 3.5rem 0 3.5rem;
+  z-index: -1;
+  content: "";
+  background: var(--community-background);
+}
+
+.community-field {
+  border: 1px solid var(--community-border);
+  background: var(--community-card);
+  color: var(--community-foreground);
 }
 
 @utility bg-luna { background-image: var(--gradient-luna); }

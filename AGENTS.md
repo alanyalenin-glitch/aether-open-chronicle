@@ -11,3 +11,4 @@
 
 - Keep navigation search and activity derivation in browser-safe helpers; search only public profile fields to avoid exposing registration details.
 - Use shared navigation dialogs in AppShell and local sample audio in the music page; these controls work without external services.
+- Keep public group browsing in `grupos.tsx` and isolate the selected room in `GroupChat.tsx`; retain backend-backed membership while chat-only interactions stay local until durable group messaging is added.
