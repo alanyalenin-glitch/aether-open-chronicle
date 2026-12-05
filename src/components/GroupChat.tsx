@@ -14,6 +14,7 @@ import {
   Send,
   Users,
   Video,
+  type LucideIcon,
 } from "lucide-react";
 import mountain from "@/assets/post-mountain.jpg";
 import { Avatar } from "@/components/AppShell";
@@ -44,11 +45,11 @@ type GroupMessage = {
   attachment?: GroupAttachment;
 };
 
-const fallbackUsers: User[] = [
-  { id: "u1", name: "Lucía Ríos", handle: "lucia", bio: "", hue: 185 },
-  { id: "u2", name: "Mateo Vega", handle: "mateo", bio: "", hue: 260 },
-  { id: "u3", name: "Inés Paredes", handle: "ines", bio: "", hue: 20 },
-];
+const fallbackUsers = {
+  u1: { id: "u1", name: "Lucía Ríos", handle: "lucia", bio: "", hue: 185 } satisfies User,
+  u2: { id: "u2", name: "Mateo Vega", handle: "mateo", bio: "", hue: 260 } satisfies User,
+  u3: { id: "u3", name: "Inés Paredes", handle: "ines", bio: "", hue: 20 } satisfies User,
+};
 
 const fileSize = (size?: number) => {
   if (!size) return "";
@@ -69,9 +70,9 @@ export function GroupChat({
   onBack: () => void;
 }) {
   const { me, getUser } = useStore();
-  const lucia = getUser("u1") ?? fallbackUsers[0];
-  const mateo = getUser("u2") ?? fallbackUsers[1];
-  const ines = getUser("u3") ?? fallbackUsers[2];
+  const lucia = getUser("u1") ?? fallbackUsers.u1;
+  const mateo = getUser("u2") ?? fallbackUsers.u2;
+  const ines = getUser("u3") ?? fallbackUsers.u3;
   const currentUser = me ?? { id: "local-member", name: "Miembro Luna", handle: "miembro", bio: "", hue: 190 };
   const [messages, setMessages] = useState<GroupMessage[]>(() => [
     {
@@ -341,7 +342,7 @@ function AttachmentOption({
   label,
   onClick,
 }: {
-  icon: typeof FileText;
+  icon: LucideIcon;
   label: string;
   onClick: () => void;
 }) {
@@ -367,7 +368,8 @@ function AttachmentContent({ attachment, mine }: { attachment: GroupAttachment; 
     );
   }
   if (attachment.kind === "location") {
-    const mapUrl = `https://www.openstreetmap.org/?mlat=${attachment.detail}&mlon=${attachment.detail}`;
+    const [latitude, longitude] = (attachment.detail ?? "").split(",").map((part) => part.trim());
+    const mapUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}`;
     return <a href={mapUrl} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-2 text-sm underline underline-offset-2"><MapPin size={18} />Ubicación · {attachment.detail}</a>;
   }
   if (attachment.kind === "contact") {
