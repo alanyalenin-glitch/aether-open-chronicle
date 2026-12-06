@@ -4,3 +4,4 @@
 - [ ] Add categorized public groups, instant joining, group creation and shareable invitation links.
 - [ ] Secure private profiles with Cloud accounts and owner-only access; retain clearly labeled simulated facial verification.
 - [ ] Test registration, privacy rules, playback and group flows on desktop and mobile.
+- [ ] Replace the closed-beta root page with Luna's dark, usable main experience and validate the publishing view.

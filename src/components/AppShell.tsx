@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Home, MessageCircle, User as UserIcon, LogOut, Search, Headphones, Users, Bell } from "lucide-react";
+import { Home, MessageCircle, User as UserIcon, LogOut, LogIn, Search, Headphones, Users, Bell } from "lucide-react";
 import { useStore, type User } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { useAccount } from "@/lib/account";
@@ -49,7 +49,13 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
             <Button variant="ghost" size="icon" className="rounded-full text-primary" title="Música" aria-label="Música" onClick={() => music.setOpen(true)}><Headphones /></Button>
             <Button asChild variant="ghost" size="icon" className="rounded-full text-primary"><Link to="/grupos" search={{ invite: "" }} title="Grupos públicos" aria-label="Grupos públicos"><Users /></Link></Button>
             <Button variant="ghost" size="icon" title="Notificaciones" aria-label="Notificaciones" onClick={() => setNotificationsOpen(true)} className="rounded-full text-foreground/80"><Bell /></Button>
-            <Button variant="ghost" size="icon" title="Salir" onClick={async () => { music.stop(); await account.signOut(); navigate({ to: "/", replace: true }); }} aria-label="Salir" className="rounded-full text-muted-foreground hover:text-destructive"><LogOut /></Button>
+            {me ? (
+              <Button variant="ghost" size="icon" title="Salir" onClick={async () => { music.stop(); await account.signOut(); navigate({ to: "/", replace: true }); }} aria-label="Salir" className="rounded-full text-muted-foreground hover:text-destructive"><LogOut /></Button>
+            ) : (
+              <Button asChild variant="ghost" size="icon" title="Iniciar sesión" aria-label="Iniciar sesión" className="rounded-full text-foreground/80">
+                <Link to="/auth"><LogIn /></Link>
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -57,7 +63,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         <h1 className="sr-only">{title}</h1>
         <div className="mb-3 flex gap-3 border-b pb-2 text-xs"><Link to="/feed" className="text-primary">Inicio</Link><Link to="/musica" className="text-primary">Música</Link></div>
         {account.loading ? <p role="status" className="py-8 text-center text-muted-foreground">Cargando cuenta…</p> : children}
-        {!account.loading && !me && <p className="mt-4 text-sm text-muted-foreground">{account.error || "Inicia sesión para publicar y unirte a comunidades."} <Link to="/" className="text-primary">Entrar</Link></p>}
+        {!account.loading && !me && <p className="mt-4 text-sm text-muted-foreground">{account.error || "Inicia sesión para publicar y unirte a comunidades."} <Link to="/auth" className="text-primary">Entrar</Link></p>}
       </main>
       {music.started && <div className="fixed inset-x-0 bottom-14 z-30 border-t bg-card"><div className="mx-auto flex h-14 max-w-2xl items-center gap-3 px-4"><Button size="icon" variant="ghost" aria-label={music.playing ? "Pausar música de fondo" : "Reanudar música de fondo"} onClick={() => music.playTrack(music.selected)}>{music.playing ? <Pause /> : <Play />}</Button><Button variant="ghost" className="min-w-0 flex-1 justify-start" onClick={() => music.setOpen(true)}><span className="truncate">Música de fondo · {Math.floor(music.time)} s</span></Button></div></div>}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card">

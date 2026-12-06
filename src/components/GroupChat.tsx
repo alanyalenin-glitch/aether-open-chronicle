@@ -211,8 +211,8 @@ export function GroupChat({
   };
 
   return (
-    <section className="community-stage -mx-3 min-h-[calc(100dvh-7rem)] px-3 pb-8 pt-2" aria-label={`Chat grupal de ${group.name}`}>
-      <div className="flex items-center gap-2 border-b border-community-border bg-community-card px-2 py-2">
+    <section className="community-stage community-chat-frame -mx-3 px-3 pb-2 pt-2" aria-label={`Chat grupal de ${group.name}`}>
+      <div className="flex shrink-0 items-center gap-2 border-b border-community-border bg-community-card px-2 py-2">
         <Button variant="ghost" size="icon" aria-label="Volver a grupos" title="Volver" onClick={onBack} className="text-community-foreground">
           <ArrowLeft />
         </Button>
@@ -232,7 +232,7 @@ export function GroupChat({
         </Button>
       </div>
 
-      <div className="flex min-h-[58dvh] flex-col gap-4 overflow-y-auto px-2 py-4" aria-live="polite">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-4" aria-live="polite">
         <p className="mx-auto rounded-full bg-community-soft px-3 py-1 text-center text-xs text-community-muted">Conversación del grupo</p>
         {messages.map((message) => {
           const mine = message.sender.id === currentUser.id;
@@ -256,7 +256,7 @@ export function GroupChat({
       </div>
 
       {notice && <p role="status" className="mb-2 px-2 text-sm text-community-foreground">{notice}</p>}
-      <div className="sticky bottom-14 z-10 px-1 pb-2">
+      <div className="relative z-10 shrink-0 px-1 pb-1">
         {attachOpen && (
           <div className="fade-up absolute bottom-full left-1 right-1 mb-2 grid grid-cols-2 gap-1 rounded-lg border border-community-border bg-community-card p-2 shadow-lg sm:grid-cols-3">
             <AttachmentOption icon={FileText} label="Documento" onClick={() => documentRef.current?.click()} />
@@ -267,10 +267,10 @@ export function GroupChat({
             <AttachmentOption icon={Users} label="Contacto" onClick={() => { setAttachOpen(false); setContactOpen(true); }} />
           </div>
         )}
-        <input ref={documentRef} type="file" hidden onChange={(event) => selectFile(event, "file")} />
-        <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(event) => selectFile(event, "image")} />
-        <input ref={galleryRef} type="file" accept="image/*" hidden onChange={(event) => selectFile(event, "image")} />
-        <input ref={audioRef} type="file" accept="audio/*,.mp3,.wav,.m4a" hidden onChange={(event) => selectFile(event, "audio")} />
+        <input ref={documentRef} type="file" aria-label="Seleccionar documento" hidden onChange={(event) => selectFile(event, "file")} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" aria-label="Capturar foto" hidden onChange={(event) => selectFile(event, "image")} />
+        <input ref={galleryRef} type="file" accept="image/*" aria-label="Seleccionar imagen de galería" hidden onChange={(event) => selectFile(event, "image")} />
+        <input ref={audioRef} type="file" accept="audio/*,.mp3,.wav,.m4a" aria-label="Seleccionar audio" hidden onChange={(event) => selectFile(event, "audio")} />
         <form onSubmit={sendText} className="flex items-center gap-1 rounded-lg border border-community-border bg-community-card p-1.5">
           <Button type="button" variant="ghost" size="icon" aria-label="Adjuntar archivo" title="Adjuntar" onClick={() => setAttachOpen((open) => !open)} className={attachOpen ? "bg-community-soft text-primary" : "text-community-muted"}>
             <Paperclip />
@@ -370,7 +370,7 @@ function AttachmentContent({ attachment, mine }: { attachment: GroupAttachment; 
   if (attachment.kind === "location") {
     const [latitude, longitude] = (attachment.detail ?? "").split(",").map((part) => part.trim());
     const mapUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}`;
-    return <a href={mapUrl} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-2 text-sm underline underline-offset-2"><MapPin size={18} />Ubicación · {attachment.detail}</a>;
+    return <a href={mapUrl} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-2 text-sm underline underline-offset-2"><MapPin size={18} /><span><strong className="block">Ubicación compartida</strong><span className="text-xs opacity-75">{attachment.detail}</span></span></a>;
   }
   if (attachment.kind === "contact") {
     return <div className="mt-1 flex items-center gap-2 text-sm"><Users size={18} /><span><strong>{attachment.name}</strong><br />{attachment.detail}</span></div>;
