@@ -1,4 +1,5 @@
 # Luna functional improvements
+- [ ] Audit and apply pending database schema and language/content migrations for Luna posts, stories, communities and saved content.
 - [ ] Harden header dialogs and keep music playing across pages.
 - [ ] Add videos and reels with lazy loading and offscreen playback control.
 - [ ] Add categorized public groups, instant joining, group creation and shareable invitation links.
